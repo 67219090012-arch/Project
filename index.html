@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Campus NOC" />
+  <title>NOC Monitor & AI Auto-Ticket System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">NOC</div>
+      <div>
+        <div class="brand-title">Campus NOC</div>
+        <div class="brand-sub">AI Auto-Monitoring</div>
+      </div>
+      <button id="btnCloseMenu" class="menu-toggle sidebar-close" aria-label="ปิดเมนู">✕</button>
+    </div>
+
+    <nav id="sidebarNav" class="nav-scroll"></nav>
+
+    <div class="sidebar-footer">
+      <label class="role-label" for="roleSwitcher">สลับบทบาททดสอบ (Role Switcher)</label>
+      <select id="roleSwitcher" class="select">
+        <option value="admin">👑 Admin (ผู้ดูแลระบบ)</option>
+        <option value="supervisor">📋 Supervisor (หัวหน้าช่าง)</option>
+        <option value="technician">🔧 Technician (ทีมช่าง)</option>
+        <option value="member">👤 Member (อาจารย์/เจ้าหน้าที่)</option>
+      </select>
+    </div>
+  </aside>
+
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btnMenu" class="menu-toggle" aria-label="เปิดเมนู">☰</button>
+        <h1 id="topbarTitle" class="topbar-title">Main NOC Dashboard</h1>
+        <span class="live-pill"><span class="live-dot"></span><span id="liveModeText" class="live-text">DEMO LIVE</span></span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnPingNow" class="btn btn-primary btn-sm">⚡<span class="hide-sm"> Ping Now</span></button>
+      </div>
+    </header>
+
+    <main id="mainContent" class="content"></main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle" style="font-size:16px;font-weight:700;">รายละเอียด</h3>
+        <button class="btn btn-sm" onclick="window.NOCApp.closeModal()">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/monitor.js"></script>
+  <script src="js/map25d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
